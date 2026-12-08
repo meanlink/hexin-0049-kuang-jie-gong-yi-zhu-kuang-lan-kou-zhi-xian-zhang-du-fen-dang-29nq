@@ -1,0 +1,126 @@
+{
+  "api_base": "http://127.0.0.1:19478",
+  "inspection_id": 1,
+  "inspection_code": "ROPE-TENG-R2-08",
+  "rim_code": "RIM-RAT-R2-12",
+  "batch_code": "TENG-R2-08",
+  "selected_candidate": "pooled",
+  "metrics": {
+    "dedicated": {
+      "holdout_nll": 0.7332407160491538,
+      "holdout_accuracy": 1.0,
+      "holdout_mae": 0.0,
+      "weights": [
+        -0.03671727492883787,
+        0.5223148633680385,
+        0.044936496538313504,
+        -2.124745671476361e-08
+      ],
+      "cut_low": -0.7047525383347699,
+      "cut_high": 0.8060905696952854,
+      "training_digest": "d81b0f4d5de30f65d5fcc88998586f880874cdf472d3d1fc18ad7deb62d48910"
+    },
+    "pooled": {
+      "holdout_nll": 0.3507021865362472,
+      "holdout_accuracy": 1.0,
+      "holdout_mae": 0.0,
+      "weights": [
+        -0.21261201525292164,
+        1.944154323350987,
+        0.9684594782467104,
+        -0.2430776696451445
+      ],
+      "cut_low": -0.9183947804547747,
+      "cut_high": 1.2800070036674112,
+      "training_digest": "505662530e9be65b07022caef0512c170ca91856b16d0aec65eef5ab2b6aebbb"
+    }
+  },
+  "locked_digest": "505662530e9be65b07022caef0512c170ca91856b16d0aec65eef5ab2b6aebbb",
+  "voucher": {
+    "inspection_id": 1,
+    "spool_ref": "RATTAN-R2-49-08",
+    "lengths_cm": 55,
+    "issued_by": 1,
+    "issued_at": "2026-12-08T08:02:31.500650+00:00",
+    "used_at": "2026-12-08T08:02:31.569634+00:00",
+    "used_by": 2
+  },
+  "checks": [
+    {
+      "name": "校准批次安装：恰 8 条 R2 样本且固定留出为 C07/C08",
+      "ok": true,
+      "detail": "fixed_samples=8; view_rows=9; holdout=['TENG-R2-C07', 'TENG-R2-C08']"
+    },
+    {
+      "name": "双候选评估完成且选择规则可复算",
+      "ok": true,
+      "detail": "selected=pooled; NLL dedicated=0.7332 pooled=0.3507"
+    },
+    {
+      "name": "同批重跑只留一个候选且结果可复现",
+      "ok": true,
+      "detail": "candidate_rows=2; batch_runs 4->5; decision_runs 4->5; weights_stable=True"
+    },
+    {
+      "name": "新课检查单已开立",
+      "ok": true,
+      "detail": "id=1 code=ROPE-TENG-R2-08 rim=RIM-RAT-R2-12 state=closed"
+    },
+    {
+      "name": "原检查单三处读数录入齐全（1/6/12）",
+      "ok": true,
+      "detail": "knots=[1, 6, 12]"
+    },
+    {
+      "name": "入选候选锁定出档，目标节为第 6 节且第 6 节为第三档",
+      "ok": true,
+      "detail": "state=closed target=6 grades={1: 2, 6: 3, 12: 3} digest=505662530e9be65b…"
+    },
+    {
+      "name": "第 6 节复检沿用锁定估计且第三档保持 → eligible",
+      "ok": true,
+      "detail": "recheck_grade=3 state=closed"
+    },
+    {
+      "name": "换线单签发且材质/长度正确（RATTAN 前缀，复检 3 档 → 55 cm）",
+      "ok": true,
+      "detail": "voucher=RATTAN-R2-49-08 length=55 state=closed"
+    },
+    {
+      "name": "同单重复出单被拒绝（状态/唯一约束）",
+      "ok": true,
+      "detail": "duplicate issue HTTP status=409"
+    },
+    {
+      "name": "换线单在第 6 节消记、单据关闭",
+      "ok": true,
+      "detail": "state=closed used_at=2026-12-08T08:02:31.569634+00:00"
+    },
+    {
+      "name": "检查单回读生成且含三大要素",
+      "ok": true,
+      "detail": "readback_id=1 digest=505662530e9be65b…"
+    },
+    {
+      "name": "晚到记录只登记为 late 且不进训练；重跑后候选摘要/选择不变",
+      "ok": true,
+      "detail": "复用已登记晚到记录: late_code=TENG-R2-08-LATE-01 late_rows=1; pooled_train=96; digest_stable=True"
+    },
+    {
+      "name": "晚到藤线记录不改旧档：锁定摘要在出档/首读/当前库中完全一致",
+      "ok": true,
+      "detail": "grade_lock=505662530e9be65b first_readback=505662530e9be65b db_now=505662530e9be65b"
+    },
+    {
+      "name": "旧单据状态与唯一换线单保持关闭、无重复出单",
+      "ok": true,
+      "detail": "state=closed voucher=RATTAN-R2-49-08"
+    },
+    {
+      "name": "最终回读快照与 inspected_models 锁定估计一致",
+      "ok": true,
+      "detail": "readback_digest=505662530e9be65b db=505662530e9be65b"
+    }
+  ],
+  "readback_path": "/workspace/READBACK.md"
+}

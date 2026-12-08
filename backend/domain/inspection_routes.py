@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends
 from core.access import allow
 from core.db import transaction
 from domain import inspection_store, intake, rechecks, vouchers
-from domain.contracts import ConsumeIn, InspectionIn, ReadingIn, VoucherIn
+from domain.contracts import ConsumeIn, GradeIn, InspectionIn, ReadingIn, VoucherIn
 
 router = APIRouter(prefix="/inspections",tags=["Basket knot and fiber inspections"])
 
@@ -20,6 +20,12 @@ def detail(item: int,_=Depends(allow())):
         return inspection_store.detail(conn,item)
 
 
+@router.get("/by-code/{code}")
+def detail_by_code(code: str,_=Depends(allow())):
+    with transaction() as conn:
+        return inspection_store.detail(conn, inspection_store.by_code(conn, code)["id"])
+
+
 @router.post("/{item}/observations",status_code=201)
 def observe(item: int,body: ReadingIn,_=Depends(allow("operator"))):
     with transaction() as conn:
@@ -27,9 +33,10 @@ def observe(item: int,body: ReadingIn,_=Depends(allow("operator"))):
 
 
 @router.post("/{item}/grade",status_code=202)
-def grade(item: int,_=Depends(allow("operator"))):
+def grade(item: int, body: GradeIn | None = None, _=Depends(allow("operator"))):
     with transaction() as conn:
-        return intake.submit(conn,inspection_store.row(conn,item,lock=True))
+        return intake.submit(conn,inspection_store.row(conn,item,lock=True),
+                             body.calibration_batch if body is not None else None)
 
 
 @router.post("/{item}/recheck")

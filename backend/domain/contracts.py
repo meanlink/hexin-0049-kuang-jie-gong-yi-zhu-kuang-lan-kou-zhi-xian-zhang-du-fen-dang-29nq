@@ -22,3 +22,18 @@ class VoucherIn(BaseModel):
 
 class ConsumeIn(BaseModel):
     knot: int = Field(ge=1,le=48)
+
+
+class GradeIn(BaseModel):
+    calibration_batch: Code | None = None
+
+
+class LateSampleIn(BaseModel):
+    knot_fraction: float = Field(default=0.5, ge=0, le=1)
+    tension_cn: int = Field(ge=5,le=65)
+    lift_mm: float = Field(ge=0,le=12,allow_inf_nan=False)
+    grade: int = Field(ge=1,le=3)
+
+
+class ReadbackIn(BaseModel):
+    checks: list[dict] | None = None

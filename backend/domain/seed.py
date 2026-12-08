@@ -21,7 +21,8 @@ def seed(conn):
     with conn.cursor() as cursor:
         cursor.executemany(
             "INSERT INTO basket_rims(code,title,knot_count,fiber) VALUES (%s,%s,%s,%s) ON CONFLICT (code) DO NOTHING",
-            [("RIM-BAM-12","竹筐初习口十二节",12,"bamboo"),("RIM-RAT-24","藤线习作篮口二十四节",24,"rattan")],
+            [("RIM-BAM-12","竹筐初习口十二节",12,"bamboo"),("RIM-RAT-24","藤线习作篮口二十四节",24,"rattan"),
+             ("RIM-RAT-R2-12","藤线改版新课十二节篮口",12,"rattan")],
         )
         cursor.executemany(
             "INSERT INTO tension_examples(code,knot_fraction,tension_cn,lift_mm,fiber,grade) VALUES (%s,%s,%s,%s,%s,%s) "

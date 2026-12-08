@@ -11,6 +11,13 @@ def row(conn, item, *, lock=False):
     return found
 
 
+def by_code(conn, code):
+    found = conn.execute("SELECT * FROM rim_inspections WHERE code=%s", (code,)).fetchone()
+    if found is None:
+        raise DomainError(404, "Rim inspection not found")
+    return found
+
+
 def reads(conn, item):
     return conn.execute("SELECT knot,tension_cn,lift_mm,grade,grade_probabilities FROM knot_reads "
                         "WHERE inspection_id=%s ORDER BY knot",(item,)).fetchall()
